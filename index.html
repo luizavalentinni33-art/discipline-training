@@ -1,36 +1,41 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Discipline & Training</title>
+  <title>DISCIPLINE & TRAINING — Divisão & Anatomia 3D</title>
   <style>
     :root {
-      --bg: #09090b;
-      --card: #141418;
-      --border: #27272a;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
+      --bg-page: #09090b;
+      --bg-card: #121216;
+      --bg-card-2: #18181f;
+      --bg-input: #0e0e12;
+      --border: #27272f;
+      --text-main: #f4f4f6;
+      --text-muted: #9e9ea8;
+      --neon-red: #ff2a3c;
+      --neon-red-soft: rgba(255, 42, 60, 0.16);
+      --neon-red-glow: 0 0 18px rgba(255, 42, 60, 0.45);
+      --success: #22c55e;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      background: radial-gradient(circle at top right, rgba(255, 42, 60, 0.12), transparent 45%),
+                  var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
       padding: 20px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
@@ -39,71 +44,186 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      padding: 18px 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--neon-red);
+      border-radius: 12px;
+      box-shadow: var(--neon-red-glow);
+      margin-bottom: 20px;
     }
 
-    h1 {
-      font-size: 1.8rem;
-      letter-spacing: 0.5px;
+    .brand h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    h1 span {
-      color: var(--accent);
+    .brand h1 span {
+      color: var(--neon-red);
+      text-shadow: 0 0 12px rgba(255, 42, 60, 0.7);
     }
 
-    .badge {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 4px 10px;
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--neon-red);
+      background: var(--neon-red-soft);
+      color: #ff8c96;
     }
 
-    .grid {
+    .status-badge.saved {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+
+    .grid-main {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card {
-      background: var(--card);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 20px;
     }
 
     .card h2 {
       font-size: 1.1rem;
-      margin-bottom: 12px;
-      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field {
+      margin-bottom: 13px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 10px;
-      margin-bottom: 4px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
-    input, select, textarea {
+    input, select {
       width: 100%;
-      background: #0f0f12;
-      color: var(--text);
+      padding: 10px 12px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.95rem;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
+    input:focus, select:focus {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 0 2px rgba(255, 42, 60, 0.22);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.12s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--neon-red);
+      color: #fff;
+      box-shadow: var(--neon-red-glow);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #ff4151;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--neon-red);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .split-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .split-pill {
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .split-pill strong {
+      display: block;
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .split-pill span {
+      font-size: 0.76rem;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .split-pill.active {
+      border-color: var(--neon-red);
+      background: var(--neon-red-soft);
+      box-shadow: var(--neon-red-glow);
+      color: #ffd5d9;
     }
 
     .tabs {
@@ -113,266 +233,809 @@
       flex-wrap: wrap;
     }
 
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
+    .tab-btn {
+      padding: 8px 16px;
       border-radius: 8px;
-      padding: 9px 14px;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
       cursor: pointer;
-      transition: background 0.15s ease;
+      font-weight: 600;
     }
 
-    button:hover {
-      background: var(--accent-hover);
-    }
-
-    button.secondary {
-      background: #27272a;
-      color: var(--text);
-    }
-
-    button.secondary:hover {
-      background: #3f3f46;
-    }
-
-    button.active {
-      background: var(--accent);
+    .tab-btn.active {
+      background: var(--neon-red);
       color: #fff;
+      border-color: var(--neon-red);
+      box-shadow: var(--neon-red-glow);
     }
 
-    .workout-list {
-      list-style: none;
-      margin-top: 12px;
+    .add-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .workout-item {
+    @media (max-width: 760px) {
+      .add-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .exercise-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0f0f12;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-card-2);
       border: 1px solid var(--border);
-      padding: 10px 12px;
       border-radius: 8px;
-      margin-bottom: 8px;
+    }
+
+    .exercise-meta strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .exercise-meta small {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .muscle-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      background: var(--neon-red-soft);
+      color: #ff9aa3;
+      border: 1px solid rgba(255, 42, 60, 0.45);
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .workout-item small {
-      color: var(--muted);
+    .workout-3d-panel {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--neon-red);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--neon-red-glow);
+      display: none;
+    }
+
+    .workout-3d-panel.active {
       display: block;
     }
 
-    .summary {
-      margin-top: 12px;
+    .workout-3d-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .workout-3d-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #canvas3d-wrapper {
+      position: relative;
+      height: 410px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07070a;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(12, 12, 16, 0.82);
+      border: 1px solid rgba(255, 42, 60, 0.45);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      pointer-events: none;
+    }
+
+    .hud-overlay span {
+      color: var(--neon-red);
+      font-weight: 700;
+    }
+
+    .session-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .current-exercise-title {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
       font-size: 0.9rem;
-      color: var(--muted);
+      padding: 12px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>DISCIPLINE & <span>TRAINING</span></h1>
-        <p style="color: var(--muted); font-size: 0.9rem;">Foco, consistência e evolução contínua</p>
+      <div class="brand">
+        <h1>DISCIPLINE &amp; <span>TRAINING</span></h1>
+        <p>Foco, consistência e evolução contínua • Musculação, Calistenia &amp; Híbrido</p>
       </div>
-      <span class="badge" id="profileBadge">Perfil não configurado</span>
+      <div id="profileStatus" class="status-badge">Perfil não configurado</div>
     </header>
 
-    <div class="grid">
+    <div class="grid-main">
+      <!-- PERFIL & MODALIDADE -->
       <section class="card">
-        <h2>Perfil & Modalidade</h2>
-        <label for="age">Idade</label>
-        <input type="number" id="age" min="8" max="100" placeholder="Ex.: 13" />
-
-        <label for="weight">Peso (kg)</label>
-        <input type="number" id="weight" step="0.1" placeholder="Ex.: 55" />
-
-        <label for="height">Altura (cm)</label>
-        <input type="number" id="height" placeholder="Ex.: 165" />
-
-        <label for="somatotype">Biotipo</label>
-        <select id="somatotype">
-          <option value="Ecto-mesomorfo">Ecto-mesomorfo</option>
-          <option value="Ectomorfo">Ectomorfo</option>
-          <option value="Mesomorfo">Mesomorfo</option>
-          <option value="Endomorfo">Endomorfo</option>
-        </select>
-
-        <label for="modality">Modalidade principal</label>
-        <select id="modality">
-          <option value="Musculação">Musculação</option>
-          <option value="Calistenia">Calistenia</option>
-          <option value="Híbrido (Ginásio + Calistenia)">Híbrido (Ginásio + Calistenia)</option>
-        </select>
-
-        <div style="margin-top: 14px;">
-          <button id="saveProfileBtn">Guardar perfil</button>
-        </div>
-        <div class="summary" id="imcInfo"></div>
+        <h2>Perfil &amp; Modalidade</h2>
+        <form id="profileForm">
+          <div class="field">
+            <label for="age">Idade</label>
+            <input id="age" type="number" min="8" max="100" value="13" required />
+          </div>
+          <div class="field">
+            <label for="weight">Peso (kg)</label>
+            <input id="weight" type="number" step="0.1" min="20" max="250" value="60" required />
+          </div>
+          <div class="field">
+            <label for="height">Altura (cm)</label>
+            <input id="height" type="number" min="100" max="230" value="165" required />
+          </div>
+          <div class="field">
+            <label for="biotype">Biotipo</label>
+            <select id="biotype">
+              <option value="Ectomorfo">Ectomorfo</option>
+              <option value="Mesomorfo" selected>Mesomorfo</option>
+              <option value="Ecto-mesomorfo">Ecto-mesomorfo</option>
+              <option value="Endomorfo">Endomorfo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modality">Modalidade principal</label>
+            <select id="modality">
+              <option value="Híbrido (Ginásio + Calistenia)" selected>Híbrido (Ginásio + Calistenia)</option>
+              <option value="Musculação">Musculação</option>
+              <option value="Calistenia">Calistenia</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar perfil</button>
+        </form>
       </section>
 
+      <!-- DIVISÕES DE TREINO -->
       <section class="card">
-        <h2>Divisão de Treino</h2>
-        <div class="tabs" id="splitTabs">
-          <button class="active" data-split="A">Treino A</button>
-          <button class="secondary" data-split="B">Treino B</button>
-          <button class="secondary" data-split="C">Treino C</button>
+        <h2>
+          <span>Divisão de Treino</span>
+          <small id="activeSplitLabel" style="color: var(--neon-red); font-size: 0.85rem;"></small>
+        </h2>
+
+        <label>Escolha uma divisão pronta ou monte seu próprio treino:</label>
+        <div class="split-selector-grid" id="splitSelector">
+          <button type="button" class="split-pill" data-split="full_body">
+            <strong>Full Body</strong>
+            <span>Corpo inteiro com foco composto e calistenia</span>
+          </button>
+          <button type="button" class="split-pill" data-split="bro_split">
+            <strong>Bro Split</strong>
+            <span>1 grupo principal por dia com alto volume</span>
+          </button>
+          <button type="button" class="split-pill" data-split="ppl">
+            <strong>Push / Pull / Legs</strong>
+            <span>Empurrar, puxar e pernas</span>
+          </button>
+          <button type="button" class="split-pill" data-split="upper_lower">
+            <strong>Upper / Lower</strong>
+            <span>Superiores e inferiores alternados</span>
+          </button>
+          <button type="button" class="split-pill active" data-split="abc_custom">
+            <strong>Treino ABC</strong>
+            <span>A: Peito/Ombro/Trap/Tríceps • B: Costas/Abd/Bíceps • C: Pernas/Pant.</span>
+          </button>
+          <button type="button" class="split-pill" data-split="custom">
+            <strong>Montar meu treino</strong>
+            <span>Personalização livre do zero</span>
+          </button>
         </div>
 
-        <label for="exerciseName">Exercício</label>
-        <input type="text" id="exerciseName" placeholder="Ex.: Supino reto / Flexões" />
-
-        <label for="exerciseSets">Séries e repetições</label>
-        <input type="text" id="exerciseSets" placeholder="Ex.: 4x6-8 ou 3x12-15" />
-
-        <div style="margin-top: 14px; display: flex; gap: 8px;">
-          <button id="addExerciseBtn">Adicionar</button>
-          <button class="secondary" id="clearSplitBtn">Limpar divisão</button>
+        <div class="tabs" id="dayTabs">
+          <button type="button" class="tab-btn active" data-day="A">Treino A</button>
+          <button type="button" class="tab-btn" data-day="B">Treino B</button>
+          <button type="button" class="tab-btn" data-day="C">Treino C</button>
         </div>
 
-        <ul class="workout-list" id="workoutList"></ul>
+        <div class="add-row">
+          <input id="exerciseName" type="text" placeholder="Ex: Supino reto / Flexões / Barra fixa" />
+          <input id="exerciseSets" type="text" placeholder="Ex: 4x6-8 ou 3x12-15" />
+          <select id="exerciseMuscle">
+            <option value="chest">Peitoral</option>
+            <option value="shoulders">Ombros (Deltoides)</option>
+            <option value="traps">Trapézio</option>
+            <option value="triceps">Tríceps</option>
+            <option value="back">Costas / Dorsais</option>
+            <option value="abs">Abdômen</option>
+            <option value="biceps">Bíceps</option>
+            <option value="quads">Quadríceps</option>
+            <option value="hamstrings">Posteriores de coxa</option>
+            <option value="calves">Panturrilhas</option>
+          </select>
+          <button type="button" id="addExerciseBtn" class="btn btn-secondary">Adicionar</button>
+        </div>
+
+        <div id="exerciseList" class="exercise-list"></div>
+
+        <div class="actions-bar">
+          <button type="button" id="startWorkoutBtn" class="btn btn-primary" style="flex: 1; min-width: 200px;">
+            ▶ Iniciar o treino (Anatomia 3D)
+          </button>
+          <button type="button" id="clearDayBtn" class="btn btn-secondary">Limpar divisão</button>
+        </div>
       </section>
     </div>
+
+    <!-- PAINEL ANATÔMICO 3D -->
+    <section id="workout3dPanel" class="workout-3d-panel">
+      <h2>
+        <span>Simulação Anatômica 3D em Tempo Real</span>
+        <button type="button" id="closeWorkoutBtn" class="btn btn-danger">Encerrar treino</button>
+      </h2>
+
+      <div class="workout-3d-grid">
+        <div id="canvas3d-wrapper">
+          <div class="hud-overlay">
+            Músculo destacado: <span id="hudMuscleName">Peitoral</span><br />
+            Movimento: <span id="hudMovementName">Empurrar / Pressão</span>
+          </div>
+        </div>
+
+        <div class="session-box">
+          <div>
+            <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Exercício atual</p>
+            <div id="currentExerciseTitle" class="current-exercise-title">—</div>
+            <p id="currentExerciseSets" style="color: var(--neon-red); font-weight: 600; margin-bottom: 10px;"></p>
+            <p id="currentExerciseTip" style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.45;"></p>
+          </div>
+
+          <div class="actions-bar">
+            <button type="button" id="prevExerciseBtn" class="btn btn-secondary" style="flex: 1;">◀ Anterior</button>
+            <button type="button" id="nextExerciseBtn" class="btn btn-primary" style="flex: 1;">Próximo exercício ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
+  <!-- Three.js via CDN -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
-    const STORAGE_KEY = "discipline_training_data_v1";
+    const MUSCLE_INFO = {
+      chest: { label: "Peitoral", movement: "Empurrar horizontal/inclinado", tip: "Mantenha escápulas retraídas e controle na fase excêntrica." },
+      shoulders: { label: "Ombros (Deltoides)", movement: "Elevação / Pressão", tip: "Evite jogar o tronco para trás; controle a amplitude." },
+      traps: { label: "Trapézio", movement: "Elevação / Retração escapular", tip: "Pausa firme no pico da contração." },
+      triceps: { label: "Tríceps", movement: "Extensão de cotovelo", tip: "Mantenha os cotovelos estáveis sem abrir demais." },
+      back: { label: "Costas / Dorsais", movement: "Puxada / Remada", tip: "Inicie o movimento puxando pelos cotovelos." },
+      abs: { label: "Abdômen", movement: "Flexão / Estabilização do core", tip: "Expire o ar na contração máxima do abdômen." },
+      biceps: { label: "Bíceps", movement: "Flexão de cotovelo", tip: "Sem balanço de quadril; execute com amplitude limpa." },
+      quads: { label: "Quadríceps", movement: "Extensão / Agachamento", tip: "Joelhos acompanhando a ponta dos pés com estabilidade." },
+      hamstrings: { label: "Posteriores de coxa", movement: "Flexão de joelho / Dobradiça", tip: "Coluna neutra e alongamento controlado." },
+      calves: { label: "Panturrilhas", movement: "Flexão plantar", tip: "Alongue bem embaixo e pause no topo." }
+    };
 
-    const defaultData = {
-      profile: { age: "", weight: "", height: "", somatotype: "Ecto-mesomorfo", modality: "Híbrido (Ginásio + Calistenia)" },
-      currentSplit: "A",
-      splits: {
-        A: [{ name: "Supino inclinado", sets: "4x6-8" }],
-        B: [{ name: "Puxada alta / Barra fixa", sets: "4x6-8" }],
-        C: [{ name: "Agachamento livre", sets: "4x6-8" }]
+    const PRESET_SPLITS = {
+      abc_custom: {
+        name: "Treino ABC (Peito/Ombro/Trap/Tríceps • Costas/Abd/Bíceps • Pernas/Pant.)",
+        days: {
+          A: [
+            { name: "Supino inclinado / Flexões declinadas", sets: "4x6-8", muscle: "chest" },
+            { name: "Desenvolvimento com halteres", sets: "3x8-10", muscle: "shoulders" },
+            { name: "Encolhimento para trapézio", sets: "3x10-12", muscle: "traps" },
+            { name: "Tríceps pulley / Paralelas", sets: "3x8-12", muscle: "triceps" }
+          ],
+          B: [
+            { name: "Barra fixa / Puxada alta", sets: "4x6-8", muscle: "back" },
+            { name: "Remada curvada", sets: "3x8-10", muscle: "back" },
+            { name: "Rosca direta", sets: "3x8-12", muscle: "biceps" },
+            { name: "Abdominal infra / Elevação de pernas", sets: "3x12-15", muscle: "abs" }
+          ],
+          C: [
+            { name: "Agachamento livre", sets: "4x6-8", muscle: "quads" },
+            { name: "Mesa flexora / Nordic curl", sets: "3x10-12", muscle: "hamstrings" },
+            { name: "Panturrilha em pé", sets: "4x12-15", muscle: "calves" }
+          ]
+        }
+      },
+      full_body: {
+        name: "Full Body",
+        days: {
+          A: [
+            { name: "Agachamento livre", sets: "4x6-8", muscle: "quads" },
+            { name: "Supino reto", sets: "3x6-8", muscle: "chest" },
+            { name: "Barra fixa", sets: "3x6-10", muscle: "back" }
+          ],
+          B: [
+            { name: "Desenvolvimento militar", sets: "3x8-10", muscle: "shoulders" },
+            { name: "Remada baixa / Cavalinho", sets: "3x8-10", muscle: "back" },
+            { name: "Abdominal prancha / Crunch", sets: "3x12-15", muscle: "abs" }
+          ],
+          C: [
+            { name: "Flexões / Paralelas", sets: "3x8-12", muscle: "triceps" },
+            { name: "Rosca alternada", sets: "3x8-12", muscle: "biceps" },
+            { name: "Panturrilha no degrau", sets: "4x12-15", muscle: "calves" }
+          ]
+        }
+      },
+      bro_split: {
+        name: "Bro Split",
+        days: {
+          A: [
+            { name: "Supino inclinado", sets: "4x6-8", muscle: "chest" },
+            { name: "Crucifixo / Peck deck", sets: "3x12-15", muscle: "chest" },
+            { name: "Flexões na barra/chão", sets: "3x12-15", muscle: "chest" }
+          ],
+          B: [
+            { name: "Puxada frontal", sets: "4x6-8", muscle: "back" },
+            { name: "Remada unilateral", sets: "3x8-10", muscle: "back" },
+            { name: "Trapézio com halteres", sets: "4x10-12", muscle: "traps" }
+          ],
+          C: [
+            { name: "Agachamento livre", sets: "4x6-8", muscle: "quads" },
+            { name: "Cadeira extensora", sets: "3x12-15", muscle: "quads" },
+            { name: "Panturrilha sentado", sets: "4x12-15", muscle: "calves" }
+          ]
+        }
+      },
+      ppl: {
+        name: "Push / Pull / Legs",
+        days: {
+          A: [
+            { name: "Supino reto (Push)", sets: "4x6-8", muscle: "chest" },
+            { name: "Elevação lateral (Push)", sets: "4x12-15", muscle: "shoulders" },
+            { name: "Tríceps testa (Push)", sets: "3x8-12", muscle: "triceps" }
+          ],
+          B: [
+            { name: "Barra fixa / Puxada (Pull)", sets: "4x6-8", muscle: "back" },
+            { name: "Remada curvada (Pull)", sets: "3x8-10", muscle: "back" },
+            { name: "Rosca direta (Pull)", sets: "3x8-12", muscle: "biceps" }
+          ],
+          C: [
+            { name: "Agachamento livre (Legs)", sets: "4x6-8", muscle: "quads" },
+            { name: "Mesa flexora (Legs)", sets: "3x10-12", muscle: "hamstrings" },
+            { name: "Panturrilha em pé (Legs)", sets: "4x12-15", muscle: "calves" }
+          ]
+        }
+      },
+      upper_lower: {
+        name: "Upper / Lower",
+        days: {
+          A: [
+            { name: "Supino inclinado (Upper)", sets: "4x6-8", muscle: "chest" },
+            { name: "Remada curvada (Upper)", sets: "4x6-8", muscle: "back" },
+            { name: "Desenvolvimento ombros (Upper)", sets: "3x8-10", muscle: "shoulders" }
+          ],
+          B: [
+            { name: "Agachamento livre (Lower)", sets: "4x6-8", muscle: "quads" },
+            { name: "Flexora deitada (Lower)", sets: "3x10-12", muscle: "hamstrings" },
+            { name: "Panturrilha em pé (Lower)", sets: "4x12-15", muscle: "calves" }
+          ],
+          C: [
+            { name: "Paralelas / Tríceps (Upper)", sets: "3x8-12", muscle: "triceps" },
+            { name: "Rosca direta / Bíceps (Upper)", sets: "3x8-12", muscle: "biceps" },
+            { name: "Abdominal infra (Core)", sets: "3x12-15", muscle: "abs" }
+          ]
+        }
+      },
+      custom: {
+        name: "Montar meu treino (Personalização livre)",
+        days: {
+          A: [],
+          B: [],
+          C: []
+        }
       }
     };
 
-    function loadData() {
+    const STORAGE_KEY = "discipline_training_state_v1";
+
+    let state = {
+      profileSaved: false,
+      profile: {
+        age: 13,
+        weight: 60,
+        height: 165,
+        biotype: "Mesomorfo",
+        modality: "Híbrido (Ginásio + Calistenia)"
+      },
+      selectedSplit: "abc_custom",
+      activeDay: "A",
+      workoutsBySplit: JSON.parse(JSON.stringify(PRESET_SPLITS)),
+      sessionIndex: 0
+    };
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved ? { ...defaultData, ...saved, splits: { ...defaultData.splits, ...(saved.splits || {}) } } : structuredClone(defaultData);
-      } catch {
-        return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        state = {
+          ...state,
+          ...parsed,
+          profile: { ...state.profile, ...(parsed.profile || {}) },
+          workoutsBySplit: { ...JSON.parse(JSON.stringify(PRESET_SPLITS)), ...(parsed.workoutsBySplit || {}) }
+        };
+      } catch (e) {
+        console.warn("Erro ao carregar estado:", e);
       }
     }
 
-    let state = loadData();
-
-    function saveData() {
+    function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function renderProfile() {
-      const { age, weight, height, somatotype, modality } = state.profile;
-      document.getElementById("age").value = age;
-      document.getElementById("weight").value = weight;
-      document.getElementById("height").value = height;
-      document.getElementById("somatotype").value = somatotype;
-      document.getElementById("modality").value = modality;
+      document.getElementById("age").value = state.profile.age;
+      document.getElementById("weight").value = state.profile.weight;
+      document.getElementById("height").value = state.profile.height;
+      document.getElementById("biotype").value = state.profile.biotype;
+      document.getElementById("modality").value = state.profile.modality;
 
-      const badge = document.getElementById("profileBadge");
-      const imcInfo = document.getElementById("imcInfo");
-
-      if (weight || height || age) {
-        badge.textContent = `${modality} • ${somatotype}`;
+      const badge = document.getElementById("profileStatus");
+      if (state.profileSaved) {
+        badge.textContent = `${state.profile.biotype} • ${state.profile.modality}`;
+        badge.classList.add("saved");
       } else {
         badge.textContent = "Perfil não configurado";
-      }
-
-      const w = parseFloat(weight);
-      const h = parseFloat(height) / 100;
-      if (w > 0 && h > 0) {
-        const imc = (w / (h * h)).toFixed(1);
-        imcInfo.textContent = `IMC estimado: ${imc} (${age ? age + " anos, " : ""}${somatotype})`;
-      } else {
-        imcInfo.textContent = "";
+        badge.classList.remove("saved");
       }
     }
 
-    function renderSplit() {
-      document.querySelectorAll("#splitTabs button").forEach((btn) => {
-        const isCurrent = btn.dataset.split === state.currentSplit;
-        btn.className = isCurrent ? "active" : "secondary";
+    function renderSplitUI() {
+      document.querySelectorAll(".split-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.split === state.selectedSplit);
+      });
+      document.getElementById("activeSplitLabel").textContent = PRESET_SPLITS[state.selectedSplit].name;
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.day === state.activeDay);
       });
 
-      const list = document.getElementById("workoutList");
-      const exercises = state.splits[state.currentSplit] || [];
-      list.innerHTML = "";
+      const listEl = document.getElementById("exerciseList");
+      const items = state.workoutsBySplit[state.selectedSplit]?.days?.[state.activeDay] || [];
 
-      if (exercises.length === 0) {
-        list.innerHTML = `<li class="summary">Nenhum exercício adicionado no Treino ${state.currentSplit}.</li>`;
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="empty-msg">Nenhum exercício nesta divisão ainda. Adicione acima ou escolha outra divisão.</div>`;
         return;
       }
 
-      exercises.forEach((ex, index) => {
-        const li = document.createElement("li");
-        li.className = "workout-item";
-        li.innerHTML = `
-          <div>
-            <strong>${ex.name}</strong>
-            <small>${ex.sets}</small>
+      listEl.innerHTML = items.map((item, idx) => {
+        const mInfo = MUSCLE_INFO[item.muscle] || MUSCLE_INFO.chest;
+        return `
+          <div class="exercise-item">
+            <div class="exercise-meta">
+              <strong>${item.name}</strong>
+              <small>Séries/Reps: ${item.sets}</small><br/>
+              <span class="muscle-tag">${mInfo.label}</span>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="removeExercise(${idx})">Remover</button>
           </div>
-          <button class="secondary" data-remove="${index}">Remover</button>
         `;
-        list.appendChild(li);
-      });
+      }).join("");
     }
 
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+    function removeExercise(idx) {
+      state.workoutsBySplit[state.selectedSplit].days[state.activeDay].splice(idx, 1);
+      saveState();
+      renderSplitUI();
+    }
+
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
       state.profile = {
-        age: document.getElementById("age").value.trim(),
-        weight: document.getElementById("weight").value.trim(),
-        height: document.getElementById("height").value.trim(),
-        somatotype: document.getElementById("somatotype").value,
+        age: Number(document.getElementById("age").value),
+        weight: Number(document.getElementById("weight").value),
+        height: Number(document.getElementById("height").value),
+        biotype: document.getElementById("biotype").value,
         modality: document.getElementById("modality").value
       };
-      saveData();
+      state.profileSaved = true;
+      saveState();
       renderProfile();
     });
 
-    document.querySelectorAll("#splitTabs button").forEach((btn) => {
+    document.querySelectorAll(".split-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.currentSplit = btn.dataset.split;
-        saveData();
-        renderSplit();
+        state.selectedSplit = btn.dataset.split;
+        saveState();
+        renderSplitUI();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeDay = btn.dataset.day;
+        saveState();
+        renderSplitUI();
       });
     });
 
     document.getElementById("addExerciseBtn").addEventListener("click", () => {
       const nameInput = document.getElementById("exerciseName");
       const setsInput = document.getElementById("exerciseSets");
+      const muscleSelect = document.getElementById("exerciseMuscle");
+
       const name = nameInput.value.trim();
-      const sets = setsInput.value.trim() || "3x10-12";
+      const sets = setsInput.value.trim() || "3x10";
+      const muscle = muscleSelect.value;
+
       if (!name) return;
 
-      state.splits[state.currentSplit].push({ name, sets });
+      state.workoutsBySplit[state.selectedSplit].days[state.activeDay].push({
+        name,
+        sets,
+        muscle
+      });
+
       nameInput.value = "";
       setsInput.value = "";
-      saveData();
-      renderSplit();
+      saveState();
+      renderSplitUI();
     });
 
-    document.getElementById("workoutList").addEventListener("click", (e) => {
-      const idx = e.target.dataset.remove;
-      if (idx !== undefined) {
-        state.splits[state.currentSplit].splice(Number(idx), 1);
-        saveData();
-        renderSplit();
+    document.getElementById("clearDayBtn").addEventListener("click", () => {
+      state.workoutsBySplit[state.selectedSplit].days[state.activeDay] = [];
+      saveState();
+      renderSplitUI();
+    });
+
+    // ---------------- THREE.JS ANATOMIA 3D ----------------
+    let scene, camera, renderer, animId;
+    let bodyRoot, leftArmGroup, rightArmGroup, torsoGroup;
+    const muscleMeshes = {};
+
+    const baseMaterial = new THREE.MeshStandardMaterial({
+      color: 0x3b3b46,
+      roughness: 0.45,
+      metalness: 0.15
+    });
+
+    const activeMuscleMaterial = new THREE.MeshStandardMaterial({
+      color: 0xff2a3c,
+      emissive: 0xff1e32,
+      emissiveIntensity: 0.85,
+      roughness: 0.25,
+      metalness: 0.2
+    });
+
+    function createMusclePart(key, geo, pos, parent, rot = [0, 0, 0]) {
+      const mat = baseMaterial.clone();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.rotation.set(rot[0], rot[1], rot[2]);
+      parent.add(mesh);
+      if (!muscleMeshes[key]) muscleMeshes[key] = [];
+      muscleMeshes[key].push(mesh);
+      return mesh;
+    }
+
+    function initThreeScene() {
+      const wrapper = document.getElementById("canvas3d-wrapper");
+      wrapper.querySelectorAll("canvas").forEach((c) => c.remove());
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x07070a);
+
+      const width = wrapper.clientWidth || 600;
+      const height = wrapper.clientHeight || 410;
+
+      camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(0, 1.15, 4.1);
+      camera.lookAt(0, 1.0, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(width, height);
+      wrapper.appendChild(renderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+      scene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+      keyLight.position.set(2.5, 4, 3);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xff2a3c, 2.2, 8);
+      rimLight.position.set(-2, 1.6, 2);
+      scene.add(rimLight);
+
+      bodyRoot = new THREE.Group();
+      scene.add(bodyRoot);
+
+      // Cabeça
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), baseMaterial.clone());
+      head.position.set(0, 1.88, 0);
+      bodyRoot.add(head);
+
+      // Tronco
+      torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 1.25, 0);
+      bodyRoot.add(torsoGroup);
+
+      const coreTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.28, 0.85, 24), baseMaterial.clone());
+      torsoGroup.add(coreTorso);
+
+      // Peitoral
+      createMusclePart("chest", new THREE.BoxGeometry(0.31, 0.24, 0.16), [-0.17, 0.22, 0.24], torsoGroup);
+      createMusclePart("chest", new THREE.BoxGeometry(0.31, 0.24, 0.16), [0.17, 0.22, 0.24], torsoGroup);
+
+      // Abdômen
+      createMusclePart("abs", new THREE.BoxGeometry(0.28, 0.42, 0.12), [0, -0.14, 0.25], torsoGroup);
+
+      // Costas / Dorsais e Trapézio
+      createMusclePart("back", new THREE.BoxGeometry(0.46, 0.45, 0.14), [0, 0.08, -0.23], torsoGroup);
+      createMusclePart("traps", new THREE.BoxGeometry(0.42, 0.18, 0.16), [0, 0.36, -0.14], torsoGroup);
+
+      // Braço Esquerdo
+      leftArmGroup = new THREE.Group();
+      leftArmGroup.position.set(-0.46, 1.56, 0);
+      bodyRoot.add(leftArmGroup);
+      createMusclePart("shoulders", new THREE.SphereGeometry(0.15, 20, 20), [0, 0, 0], leftArmGroup);
+      createMusclePart("biceps", new THREE.CylinderGeometry(0.09, 0.08, 0.34, 16), [0, -0.22, 0.05], leftArmGroup);
+      createMusclePart("triceps", new THREE.CylinderGeometry(0.09, 0.08, 0.34, 16), [0, -0.22, -0.05], leftArmGroup);
+
+      // Braço Direito
+      rightArmGroup = new THREE.Group();
+      rightArmGroup.position.set(0.46, 1.56, 0);
+      bodyRoot.add(rightArmGroup);
+      createMusclePart("shoulders", new THREE.SphereGeometry(0.15, 20, 20), [0, 0, 0], rightArmGroup);
+      createMusclePart("biceps", new THREE.CylinderGeometry(0.09, 0.08, 0.34, 16), [0, -0.22, 0.05], rightArmGroup);
+      createMusclePart("triceps", new THREE.CylinderGeometry(0.09, 0.08, 0.34, 16), [0, -0.22, -0.05], rightArmGroup);
+
+      // Pernas
+      createMusclePart("quads", new THREE.CylinderGeometry(0.13, 0.1, 0.52, 18), [-0.18, 0.56, 0.04], bodyRoot);
+      createMusclePart("quads", new THREE.CylinderGeometry(0.13, 0.1, 0.52, 18), [0.18, 0.56, 0.04], bodyRoot);
+
+      createMusclePart("hamstrings", new THREE.CylinderGeometry(0.12, 0.09, 0.48, 18), [-0.18, 0.56, -0.05], bodyRoot);
+      createMusclePart("hamstrings", new THREE.CylinderGeometry(0.12, 0.09, 0.48, 18), [0.18, 0.56, -0.05], bodyRoot);
+
+      createMusclePart("calves", new THREE.CylinderGeometry(0.09, 0.07, 0.45, 18), [-0.18, 0.12, -0.02], bodyRoot);
+      createMusclePart("calves", new THREE.CylinderGeometry(0.09, 0.07, 0.45, 18), [0.18, 0.12, -0.02], bodyRoot);
+    }
+
+    function highlightMuscle(targetKey) {
+      Object.entries(muscleMeshes).forEach(([key, meshes]) => {
+        const isTarget = key === targetKey;
+        meshes.forEach((mesh) => {
+          mesh.material = isTarget ? activeMuscleMaterial : baseMaterial;
+        });
+      });
+    }
+
+    function animate3DLoop(currentMuscle) {
+      cancelAnimationFrame(animId);
+      const clock = new THREE.Clock();
+
+      function tick() {
+        animId = requestAnimationFrame(tick);
+        const t = clock.getElapsedTime();
+        const wave = Math.sin(t * 3.2);
+
+        // Rotação suave do corpo para visualizar frente e costas
+        bodyRoot.rotation.y = Math.sin(t * 0.7) * 0.55;
+
+        // Animação conforme o grupo muscular
+        leftArmGroup.rotation.x = 0;
+        rightArmGroup.rotation.x = 0;
+        torsoGroup.rotation.x = 0;
+
+        if (currentMuscle === "chest" || currentMuscle === "triceps" || currentMuscle === "shoulders") {
+          leftArmGroup.rotation.x = -0.7 + wave * 0.45;
+          rightArmGroup.rotation.x = -0.7 + wave * 0.45;
+        } else if (currentMuscle === "back" || currentMuscle === "biceps" || currentMuscle === "traps") {
+          leftArmGroup.rotation.x = -0.35 - wave * 0.55;
+          rightArmGroup.rotation.x = -0.35 - wave * 0.55;
+        } else if (currentMuscle === "abs") {
+          torsoGroup.rotation.x = 0.18 + wave * 0.16;
+        } else if (currentMuscle === "quads" || currentMuscle === "hamstrings") {
+          bodyRoot.position.y = -0.12 + wave * 0.12;
+          torsoGroup.rotation.x = 0.14 - wave * 0.12;
+        } else if (currentMuscle === "calves") {
+          bodyRoot.position.y = Math.max(0, wave) * 0.08;
+        }
+
+        renderer.render(scene, camera);
       }
+      tick();
+    }
+
+    function updateWorkoutSessionUI() {
+      const items = state.workoutsBySplit[state.selectedSplit]?.days?.[state.activeDay] || [];
+      if (!items.length) return;
+
+      if (state.sessionIndex < 0) state.sessionIndex = 0;
+      if (state.sessionIndex >= items.length) state.sessionIndex = items.length - 1;
+
+      const ex = items[state.sessionIndex];
+      const info = MUSCLE_INFO[ex.muscle] || MUSCLE_INFO.chest;
+
+      document.getElementById("currentExerciseTitle").textContent =
+        `${state.sessionIndex + 1}/${items.length} • ${ex.name}`;
+      document.getElementById("currentExerciseSets").textContent = `Prescrição: ${ex.sets}`;
+      document.getElementById("currentExerciseTip").textContent = info.tip;
+      document.getElementById("hudMuscleName").textContent = info.label;
+      document.getElementById("hudMovementName").textContent = info.movement;
+
+      highlightMuscle(ex.muscle);
+      animate3DLoop(ex.muscle);
+    }
+
+    document.getElementById("startWorkoutBtn").addEventListener("click", () => {
+      const items = state.workoutsBySplit[state.selectedSplit]?.days?.[state.activeDay] || [];
+      if (!items.length) {
+        alert("Adicione pelo menos um exercício nesta divisão antes de iniciar o treino.");
+        return;
+      }
+      state.sessionIndex = 0;
+      const panel = document.getElementById("workout3dPanel");
+      panel.classList.add("active");
+      initThreeScene();
+      updateWorkoutSessionUI();
+      panel.scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("clearSplitBtn").addEventListener("click", () => {
-      state.splits[state.currentSplit] = [];
-      saveData();
-      renderSplit();
+    document.getElementById("prevExerciseBtn").addEventListener("click", () => {
+      const items = state.workoutsBySplit[state.selectedSplit]?.days?.[state.activeDay] || [];
+      if (!items.length) return;
+      state.sessionIndex = (state.sessionIndex - 1 + items.length) % items.length;
+      updateWorkoutSessionUI();
     });
 
+    document.getElementById("nextExerciseBtn").addEventListener("click", () => {
+      const items = state.workoutsBySplit[state.selectedSplit]?.days?.[state.activeDay] || [];
+      if (!items.length) return;
+      state.sessionIndex = (state.sessionIndex + 1) % items.length;
+      updateWorkoutSessionUI();
+    });
+
+    document.getElementById("closeWorkoutBtn").addEventListener("click", () => {
+      cancelAnimationFrame(animId);
+      document.getElementById("workout3dPanel").classList.remove("active");
+    });
+
+    // Inicialização
+    loadState();
     renderProfile();
-    renderSplit();
+    renderSplitUI();
   </script>
 </body>
 </html>
