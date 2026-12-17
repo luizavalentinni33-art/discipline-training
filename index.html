@@ -188,8 +188,8 @@ a.demo{color:var(--fg);font-weight:600;text-decoration:underline;text-decoration
 body.full #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
 
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:26;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:0}
-nav.tabs button{background:none;border:0;height:var(--nav-h);padding:0 2px;font:700 .88rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);position:relative}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding-block:0}
+nav.tabs button{background:none;border:0;height:var(--nav-h);padding:0 2px;font:700 .78rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);position:relative}
 nav.tabs button[aria-current="page"]{color:var(--fg)}
 nav.tabs button[aria-current="page"]::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:3px;background:var(--red);box-shadow:0 0 12px var(--glow)}
 .flame{width:18px;height:18px;flex:none;align-self:center}
@@ -300,6 +300,7 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;left:1
   <div class="wrap" id="nav">
     <button data-act="tab" data-t="perfil">Perfil</button>
     <button data-act="tab" data-t="treino">Treino</button>
+    <button data-act="tab" data-t="semana">Semana</button>
     <button data-act="tab" data-t="descobrir">Descobrir</button>
     <button data-act="tab" data-t="relatorio">Relatório</button>
   </div>
@@ -872,23 +873,14 @@ function viewTreino(){
   }
   h+='</section>';
 
-  h+='<section class="panel"><h3 class="sec">Minha semana</h3><p class="muted small" style="margin-bottom:6px">Escolha o treino de cada dia ou monte por dia e músculo.</p>';
-  if(!S.my.length) h+='<p class="muted small" style="padding:10px 0">Você ainda não tem divisões. Monte por dia e músculo ou escolha uma divisão pronta acima.</p>';
-  else h+=DAY_ORDER.map(function(d){
-    var cur=S.my.filter(function(w){return w.days.indexOf(d)>-1})[0];
-    return '<div class="wrow"><span class="wd'+(d===now.getDay()?' today':'')+'">'+DAYS[d]+'</span><select data-f="dayw" data-d="'+d+'" aria-label="Treino de '+DAYS_LONG[d]+'"><option value="">Descanso</option>'+S.my.map(function(w){return '<option value="'+w.id+'"'+(cur&&cur.id===w.id?' selected':'')+'>'+esc(w.name)+'</option>'}).join('')+'</select><span class="wg">'+(cur?esc(joinList(cur.groups)||cur.name):'Dia livre')+'</span></div>';
-  }).join('');
-  h+='</section>';
+
 
   h+='<section class="panel stack" style="gap:10px"><div><h3>Alongamento pós-treino</h3><p class="muted small" style="margin-top:4px">Solte a musculatura ao final do treino para melhorar a recuperação e reduzir tensões.</p></div><div class="plist">'+STRETCH_PLANS.map(function(sp,idx){
     var prog=stretchProg(sp);
     return row(sp.title,sp.tag+' · '+minutesOf(prog.exercises)+' min · '+prog.exercises.length+' alongamentos','ALG','openstretch','data-si="'+idx+'"','');
   }).join('')+'</div></section>';
 
-  if(S.my.length) h+='<section><h3 class="sec">Meus treinos</h3><div class="plist">'+S.my.map(function(w){
-    var dd=DAY_ORDER.filter(function(d){return w.days.indexOf(d)>-1}).map(function(d){return DAYS[d]}).join(', ');
-    return row(w.name,(joinList(w.groups)||'Sem grupos')+' · '+minutesOf(w.exercises)+' min · '+w.exercises.length+' exercícios'+(dd?' · '+dd:''),w.name.replace(/^Treino\s*/i,'').slice(0,3).toUpperCase(),'openmy','data-w="'+w.id+'"',bolts(lvOf(w.level).n));
-  }).join('')+'</div></section>';
+
 
   h+='<div class="stack" style="gap:10px"><button class="btn primary big" data-act="build">+ Montar treino por dia e músculo</button></div>';
   return h+'</div>';
@@ -912,6 +904,39 @@ function viewDescobrir(){
       return row(fk+' '+lv.k,minutesOf(ex)+' min · '+ex.length+' exercícios · 3x séries',fk.slice(0,3).toUpperCase(),'opengen','data-l="'+i+'"',bolts(lv.n));
     }).join('')+'</div>';
   }
+  return h+'</div>';
+}
+
+function viewSemana(){
+  var now=new Date(),todayDow=now.getDay();
+  var h='<div class="stack"><div><p class="eyebrow">Planejamento</p><h2>Minha Semana</h2></div>';
+  h+='<section class="panel stack" style="gap:10px"><div><h3>Treinos da semana</h3><p class="muted small" style="margin-top:4px">Escolha o treino de cada dia. Cada grupo muscular possui 3 exercícios com 3 séries (3x).</p></div>';
+  if(!S.my.length){
+    h+='<p class="muted small" style="padding:8px 0">Você ainda não tem treinos na semana. Use o botão abaixo para montar por dia e músculo ou escolha uma divisão pronta na aba Treino.</p>';
+  }else{
+    h+=DAY_ORDER.map(function(d){
+      var cur=S.my.filter(function(w){return w.days.indexOf(d)>-1})[0];
+      var card='<div class="day-card"><div class="wrow" style="padding:0;border-top:0"><span class="wd'+(d===todayDow?' today':'')+'">'+DAYS[d]+'</span><select data-f="dayw" data-d="'+d+'" aria-label="Treino de '+DAYS_LONG[d]+'"><option value="">Descanso</option>'+S.my.map(function(w){return '<option value="'+w.id+'"'+(cur&&cur.id===w.id?' selected':'')+'>'+esc(w.name)+'</option>'}).join('')+'</select><span class="wg">'+(cur?esc(joinList(cur.groups)||cur.name)+' · '+cur.exercises.length+' exercícios · 3x séries':'Dia livre / Descanso')+'</span></div>';
+      if(cur&&cur.exercises&&cur.exercises.length){
+        var byG={};
+        cur.exercises.forEach(function(e){if(!byG[e.group]) byG[e.group]=[];byG[e.group].push(e)});
+        card+='<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">';
+        Object.keys(byG).forEach(function(g){
+          card+='<div style="background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:8px 10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><strong style="font-size:.82rem;color:var(--red);text-transform:uppercase;letter-spacing:.06em">'+esc(g)+'</strong><span class="muted small">'+byG[g].length+' exercícios · 3x</span></div>';
+          card+=byG[g].map(function(ex){
+            var rp=timedSecs(ex.reps)?fmt(timedSecs(ex.reps)):('x'+esc(ex.reps));
+            return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:.84rem;padding:2px 0"><span>'+esc(ex.name)+'</span><span class="muted" style="font-family:var(--mono);flex:none">'+(ex.group==='Alongamento'?'1x':'3x')+' · '+rp+'</span></div>';
+          }).join('');
+          card+='</div>';
+        });
+        card+='</div><div class="btn-row" style="margin-top:4px"><button class="btn primary" style="flex:1" data-act="playmy" data-w="'+cur.id+'">Iniciar</button><button class="btn" style="flex:1" data-act="openmy" data-w="'+cur.id+'">Ver / Editar</button></div>';
+      }
+      card+='</div>';
+      return card;
+    }).join('');
+  }
+  h+='</section>';
+  h+='<div class="stack" style="gap:10px"><button class="btn primary big" data-act="build">+ Montar treino por dia e músculo</button></div>';
   return h+'</div>';
 }
 
@@ -1226,7 +1251,7 @@ function render(){
   if(sub&&sub.t==='play'&&P) html=viewPlay();
   else if(sub&&sub.t==='detail') html=viewDetalhe();
   else if(sub&&sub.t==='build') html=viewBuild();
-  else html=NOTICE+(tab==='treino'?viewTreino():tab==='descobrir'?viewDescobrir():tab==='relatorio'?viewRelatorio():viewPerfil());
+  else html=NOTICE+(tab==='treino'?viewTreino():tab==='semana'?viewSemana():tab==='descobrir'?viewDescobrir():tab==='relatorio'?viewRelatorio():viewPerfil());
   v.innerHTML=html;
   Array.prototype.forEach.call(document.querySelectorAll('#nav button'),function(b){
     if(b.dataset.t===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -1270,7 +1295,7 @@ document.addEventListener('click',function(ev){
       }else if(sp==='FULL'){
         var qf=genProg(['Peito','Costas','Pernas','Ombro','Abdômen'],lvS,mS,'Full Body');qf.id=uid();qf.days=[1,3,5];uniqueDays(qf.id,qf.days);S.my.push(qf);
       }
-      splitHelp='';save();render();toast('Divisão aplicada à sua semana!');break;
+      splitHelp='';tab='semana';save();render();window.scrollTo(0,0);toast('Divisão aplicada à sua semana!');break;
     case 'openstretch':
       var spObj=STRETCH_PLANS[+b.dataset.si];
       if(spObj){sub={t:'detail',src:'gen',prog:stretchProg(spObj)};render();window.scrollTo(0,0)}
@@ -1348,7 +1373,7 @@ document.addEventListener('click',function(ev){
           created++;
         });
         if(!created) break;
-        save();bld=null;sub=null;tab='treino';render();window.scrollTo(0,0);toast(created+' treino(s) criado(s) na semana!');
+        save();bld=null;sub=null;tab='semana';render();window.scrollTo(0,0);toast(created+' treino(s) criado(s) na semana!');
       }else{
         if(!bld.groups.length) break;
         var order=GROUPS.filter(function(g){return bld.groups.indexOf(g)>-1});
