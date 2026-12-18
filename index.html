@@ -372,20 +372,62 @@ var LEVELS=[
  {k:'Avançado',n:3,per:3,multi:3,sets:3,reps:'12',secs:50}
 ];
 var LIB={
- 'Peito':{M:['Supino reto','Supino inclinado com halteres','Supino declinado','Crucifixo','Crossover','Peck deck'],C:['Flexão de braço','Flexão declinada','Flexão inclinada','Flexão archer','Paralelas (peito)','Flexão com palmas']},
- 'Ombro':{M:['Desenvolvimento com halteres','Elevação lateral','Elevação frontal','Desenvolvimento Arnold','Crucifixo inverso'],C:['Flexão pike','Flexão pike elevada','Handstand na parede','Flexão em prancha com toque no ombro']},
- 'Trapézio':{M:['Encolhimento com halteres','Encolhimento com barra','Remada alta'],C:['Encolhimento de escápulas na barra','Flexão escapular','Remada invertida pegada aberta']},
- 'Tríceps':{M:['Tríceps corda','Tríceps testa','Tríceps francês','Tríceps coice'],C:['Mergulho no banco','Flexão diamante','Paralelas','Extensão de tríceps na barra baixa']},
- 'Costas':{M:['Puxada frontal','Remada curvada','Remada baixa','Remada unilateral','Levantamento terra'],C:['Barra fixa','Remada invertida','Barra fixa pegada fechada','Superman']},
- 'Bíceps':{M:['Rosca direta','Rosca martelo','Rosca alternada','Rosca concentrada'],C:['Barra fixa supinada','Remada invertida supinada','Rosca na barra baixa']},
- 'Antebraço':{M:['Rosca de punho','Rosca inversa','Caminhada do fazendeiro'],C:['Pendurar na barra','Pegada na toalha']},
- 'Abdômen':{M:['Abdominal infra','Abdominal supra','Abdominal na polia','Roda abdominal'],C:['Prancha','Elevação de pernas','Abdominal bicicleta','Prancha lateral','L-sit']},
- 'Pernas':{M:['Agachamento livre','Leg press','Cadeira extensora','Mesa flexora','Stiff','Afundo com halteres'],C:['Agachamento livre','Afundo','Agachamento búlgaro','Agachamento pistol assistido','Agachamento com salto']},
- 'Glúteos':{M:['Elevação pélvica','Cadeira abdutora','Glúteo na polia'],C:['Ponte de glúteos','Elevação pélvica unilateral','Donkey kick']},
- 'Panturrilha':{M:['Panturrilha em pé','Panturrilha sentado'],C:['Panturrilha no degrau','Panturrilha unilateral']},
- 'Corpo todo':{M:['Kettlebell swing','Thruster'],C:['Burpee','Polichinelo','Mountain climber']},
- 'Cardio':{M:['Esteira','Bicicleta','Remo'],C:['Corda','Corrida no lugar','Polichinelo']},
- 'Alongamento':{M:['Alongamento de peitoral na parede','Alongamento de ombro cruzado','Alongamento gato-vaca','Alongamento de posterior de coxa','Alongamento de quadríceps em pé','Alongamento de glúteos deitado','Alongamento de panturrilha na parede','Posição da criança (lombar e dorsais)','Alongamento de flexores do quadril'],C:['Alongamento de peitoral na parede','Alongamento de ombro cruzado','Alongamento gato-vaca','Alongamento de posterior de coxa','Alongamento de quadríceps em pé','Alongamento de glúteos deitado','Alongamento de panturrilha na parede','Posição da criança (lombar e dorsais)','Alongamento de flexores do quadril']}
+ 'Peito':{
+   M:['Supino reto','Supino inclinado com halteres','Crucifixo','Supino declinado','Crossover','Peck deck'],
+   C:['Flexão de braço','Flexão inclinada','Flexão declinada','Flexão diamante','Flexão archer','Paralelas (peito)']
+ },
+ 'Ombro':{
+   M:['Desenvolvimento com halteres','Elevação lateral','Elevação frontal','Crucifixo inverso','Desenvolvimento Arnold'],
+   C:['Flexão pike','Flexão em prancha com toque no ombro','Flexão pike elevada']
+ },
+ 'Trapézio':{
+   M:['Encolhimento com halteres','Remada alta','Encolhimento com barra'],
+   C:['Flexão escapular','Encolhimento de escápulas na barra','Remada invertida pegada aberta']
+ },
+ 'Tríceps':{
+   M:['Tríceps francês','Tríceps testa','Tríceps coice','Tríceps corda'],
+   C:['Mergulho no banco','Flexão diamante','Extensão de tríceps na barra baixa','Paralelas']
+ },
+ 'Costas':{
+   M:['Remada curvada','Remada unilateral','Levantamento terra','Puxada frontal','Remada baixa'],
+   C:['Barra fixa','Remada invertida','Superman','Barra fixa pegada fechada']
+ },
+ 'Bíceps':{
+   M:['Rosca direta','Rosca martelo','Rosca alternada','Rosca concentrada'],
+   C:['Barra fixa supinada','Remada invertida supinada','Rosca na barra baixa']
+ },
+ 'Antebraço':{
+   M:['Rosca de punho','Rosca inversa'],
+   C:['Flexão de punho no chão','Abertura e fechamento de mãos']
+ },
+ 'Abdômen':{
+   M:['Abdominal supra','Abdominal infra','Roda abdominal','Abdominal na polia'],
+   C:['Elevação de pernas','Abdominal bicicleta','Abdominal supra']
+ },
+ 'Pernas':{
+   M:['Agachamento livre','Afundo com halteres','Stiff','Leg press','Cadeira extensora','Mesa flexora'],
+   C:['Agachamento livre','Afundo','Agachamento búlgaro','Agachamento com salto','Agachamento pistol assistido']
+ },
+ 'Glúteos':{
+   M:['Elevação pélvica','Cadeira abdutora','Glúteo na polia'],
+   C:['Ponte de glúteos','Donkey kick','Elevação pélvica unilateral']
+ },
+ 'Panturrilha':{
+   M:['Panturrilha em pé','Panturrilha sentado'],
+   C:['Panturrilha no degrau','Panturrilha unilateral']
+ },
+ 'Corpo todo':{
+   M:['Thruster','Kettlebell swing'],
+   C:['Burpee','Polichinelo','Mountain climber']
+ },
+ 'Cardio':{
+   M:['Esteira','Bicicleta','Remo'],
+   C:['Corrida no lugar','Polichinelo','Corda']
+ },
+ 'Alongamento':{
+   M:['Alongamento de peitoral na parede','Alongamento de ombro cruzado','Alongamento gato-vaca','Alongamento de posterior de coxa','Alongamento de quadríceps em pé','Alongamento de glúteos deitado','Alongamento de panturrilha na parede','Posição da criança (lombar e dorsais)','Alongamento de flexores do quadril'],
+   C:['Alongamento de peitoral na parede','Alongamento de ombro cruzado','Alongamento gato-vaca','Alongamento de posterior de coxa','Alongamento de quadríceps em pé','Alongamento de glúteos deitado','Alongamento de panturrilha na parede','Posição da criança (lombar e dorsais)','Alongamento de flexores do quadril']
+ }
 };
 var GROUPS=Object.keys(LIB).filter(function(g){return g!=='Alongamento'});
 
@@ -505,6 +547,8 @@ var GUIDE={
  'Rosca de punho':['Com o antebraço apoiado e a palma para cima, dobre e estenda só o punho com carga leve.','Carga leve e mais repetições.'],
  'Rosca inversa':['Com a pegada de palmas para baixo, levante a barra dobrando os cotovelos e desça devagar.','Carga leve e cotovelos fixos.'],
  'Caminhada do fazendeiro':['Segure halteres pesados ao lado do corpo e caminhe com a postura reta.','Ombros para trás e passos curtos.'],
+ 'Flexão de punho no chão':['Em quatro apoios, apoie o dorso das mãos ou as pontas dos dedos no chão e faça pequenos movimentos de flexão e extensão dos punhos.','Faça devagar e sem forçar caso sinta desconforto.'],
+ 'Abertura e fechamento de mãos':['Com os braços estendidos à frente, abra bem os dedos e feche com força repetidamente em ritmo firme.','Ótimo para trabalhar antebraço e pegada sem precisar de equipamentos.'],
  'Pendurar na barra':['Segure a barra com os braços esticados e fique pendurado pelo tempo que conseguir.','Comece com poucos segundos e some tempo a cada treino.'],
  'Pegada na toalha':['Pendure uma toalha na barra e fique pendurado segurando as duas pontas.','Mais difícil que a barra. Comece com tempos curtos.'],
  'Abdominal infra':['Deitado, eleve o quadril levando os joelhos em direção ao peito e desça devagar.','Mantenha a lombar encostada no chão.'],
@@ -594,9 +638,9 @@ function groupOfName(n,pref){
 }
 
 var MODE_TXT={
- 'Musculação':'Musculação: máquinas e pesos livres, com carga que sobe aos poucos.',
- 'Calistenia':'Calistenia: exercícios com o peso do corpo, evoluindo por variações e repetições.',
- 'Híbrido':'Híbrido: musculação e calistenia no mesmo treino. Combina pesos livres e máquinas com exercícios do peso do corpo.'
+ 'Musculação':'Musculação: exercícios conhecidos com pesos livres (em casa ou na academia), priorizando movimentos simples e eficazes.',
+ 'Calistenia':'Calistenia: exercícios conhecidos só com o peso do corpo, fáceis de fazer em casa.',
+ 'Híbrido':'Híbrido: musculação e calistenia no mesmo treino. Combina pesos livres/máquinas com exercícios do peso do corpo.'
 };
 function joinList(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
 function setsOf(e){return e&&e.group==='Alongamento'?1:3}
@@ -607,13 +651,85 @@ function lvOf(k){return LEVELS.filter(function(l){return l.k===k})[0]||LEVELS[0]
 function demoUrl(n){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' como fazer')}
 function demoLink(n){return '<a class="demo" href="'+demoUrl(n)+'" target="_blank" rel="noopener">Ver demonstração em vídeo</a>'}
 
+var SIMPLE_RANK={
+  'Flexão de braço':1,'Flexão inclinada':1,'Supino reto':2,'Supino inclinado com halteres':2,'Crucifixo':3,
+  'Desenvolvimento com halteres':1,'Elevação lateral':1,'Flexão pike':2,'Flexão em prancha com toque no ombro':2,
+  'Encolhimento com halteres':1,'Remada invertida':1,'Barra fixa':2,'Puxada frontal':2,'Remada curvada':2,'Remada baixa':2,'Superman':1,
+  'Rosca direta':1,'Rosca martelo':1,'Barra fixa supinada':2,'Tríceps corda':1,'Mergulho no banco':1,'Tríceps francês':2,
+  'Flexão de punho no chão':1,'Abertura e fechamento de mãos':1,'Rosca de punho':2,
+  'Abdominal supra':1,'Abdominal infra':2,'Abdominal bicicleta':2,
+  'Agachamento livre':1,'Afundo':1,'Afundo com halteres':2,'Leg press':2,'Cadeira extensora':2,
+  'Ponte de glúteos':1,'Elevação pélvica':2,'Donkey kick':2,
+  'Panturrilha em pé':1,'Panturrilha no degrau':1,'Panturrilha sentado':2,
+  'Polichinelo':1,'Corrida no lugar':1,'Corda':2,'Bicicleta':1,'Esteira':1
+};
+function rankSimple(name){return SIMPLE_RANK[name]||5}
+function recommendedModeFromProfile(){
+  var pc=profileCtx();
+  if(pc.bio==='endo'||pc.imc>=25) return 'Híbrido';
+  if(pc.bio==='ecto'||(pc.imc>0&&pc.imc<18.5)) return 'Musculação';
+  if(pc.bio==='meso') return 'Híbrido';
+  if(pc.age>=50) return 'Calistenia';
+  return null;
+}
+function syncModeWithProfile(force){
+  var rec=recommendedModeFromProfile();
+  if(!rec) return false;
+  if(force||!S.settings.mode||S.settings.mode==='Híbrido'){
+    S.settings.mode=rec;
+    return true;
+  }
+  return false;
+}
 function pool(g,mode){
-  var M=LIB[g].M,C=LIB[g].C,out=[],seen={};
+  var M=LIB[g].M.slice().sort(function(a,b){return rankSimple(a)-rankSimple(b)});
+  var C=LIB[g].C.slice().sort(function(a,b){return rankSimple(a)-rankSimple(b)});
+  var out=[],seen={};
   var add=function(n,m){if(!seen[n]){seen[n]=1;out.push([n,g==='Alongamento'?'Mobilidade':m])}};
   if(mode==='Musculação') M.forEach(function(n){add(n,'Musculação')});
   else if(mode==='Calistenia') C.forEach(function(n){add(n,'Calistenia')});
   else{for(var i=0;i<Math.max(M.length,C.length);i++){if(M[i]) add(M[i],'Musculação');if(C[i]) add(C[i],'Calistenia')}}
   return out;
+}
+function profileCtx(){
+  var p=S.profile||{};
+  var b=p.biotype||'';
+  var g=p.gender||'';
+  var w=parseFloat(String(p.weight||'').replace(',','.'));
+  var h=parseFloat(String(p.height||'').replace(',','.'));
+  if(h>3) h=h/100;
+  var imc=(w>0&&h>=0.5&&h<=2.6)?(w/(h*h)):0;
+  var age=parseInt(p.age,10)||0;
+  var tags=[];
+  var rest=b==='ecto'?90:(b==='endo'?45:60);
+  var repShift=b==='ecto'?-2:(b==='endo'?2:0);
+  var secShift=b==='ecto'?-5:(b==='endo'?10:0);
+  var focusLabel='Equilibrado';
+  if(b==='ecto'){tags.push('Ectomorfo (força/massa)');focusLabel='Ganho de massa'}
+  else if(b==='meso'){tags.push('Mesomorfo (equilibrado)');focusLabel='Hipertrofia e definição'}
+  else if(b==='endo'){tags.push('Endomorfo (ritmo/gasto)');focusLabel='Queima e definição'}
+  if(g==='fem'){tags.push('Ênfase inferiores/core')}
+  else if(g==='masc'){tags.push('Ênfase superiores/força')}
+  if(imc>0){
+    if(imc<18.5){tags.push('IMC baixo (volume controlado)');repShift-=1;rest=Math.max(rest,90)}
+    else if(imc>=25){tags.push('IMC elevado (+cardio/ritmo)');repShift+=2;rest=Math.min(rest,45)}
+  }
+  if(age>=50){tags.push('50+ (controle/mobilidade)');repShift=Math.max(0,repShift)+2;secShift=Math.min(secShift,0);rest=Math.max(rest,75)}
+  else if(age>0&&age<18){tags.push('Sub-18 (técnica/base)');secShift=Math.min(secShift,0)}
+  return {bio:b,gender:g,imc:imc,age:age,rest:rest,repShift:repShift,secShift:secShift,tags:tags,focusLabel:focusLabel};
+}
+function personalizeReps(g,exName,lv){
+  if(g==='Alongamento') return '35s';
+  var pc=profileCtx();
+  if(g==='Cardio'){
+    var cBase=20+lv.n*5;
+    if(pc.bio==='endo'||pc.imc>=25) cBase+=10;
+    else if(pc.bio==='ecto'||(pc.imc>0&&pc.imc<18.5)) cBase=Math.max(15,cBase-5);
+    return String(cBase);
+  }
+  var base=parseInt(lv.reps,10)||10;
+  var r=Math.max(6,Math.min(20,base+pc.repShift));
+  return String(r);
 }
 function genExercises(groups,lv,mode){
   var out=[];
@@ -627,7 +743,7 @@ function genExercises(groups,lv,mode){
         group:g,
         mod:isStretch?'Mobilidade':p[1],
         sets:isStretch?1:3,
-        reps:g==='Cardio'?(5*lv.n+5)+' min':(isStretch?'35s':(isTimed(p[0])?lv.secs+'s':lv.reps))
+        reps:personalizeReps(g,p[0],lv)
       });
     });
   });
@@ -765,7 +881,7 @@ var S=load();
 applyTheme(S.settings.theme);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-var tab='treino',sub=null,P=null,T={total:0,end:0,left:0},armed={},bld=null,splitHelp='',calY=new Date().getFullYear(),calM=new Date().getMonth(),loop=null,WL=null,AC=null,installEvt=null,isInstalled=false;
+var tab='treino',sub=null,P=null,T={total:0,end:0,left:0},armed={},bld=null,splitHelp='',weekLevel=autoLevel().k,calY=new Date().getFullYear(),calM=new Date().getMonth(),loop=null,WL=null,AC=null,installEvt=null,isInstalled=false;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault();
   installEvt=e;
@@ -811,31 +927,33 @@ function weekFinished(){
   return n;
 }
 function autoLevel(){var n=totalFinished();return n<6?LEVELS[0]:n<20?LEVELS[1]:LEVELS[2]}
-function equip(m){return m==='Mobilidade'?'Sem equipamento (colchonete opcional)':m==='Calistenia'?'Sem equipamento':m==='Híbrido'?'Academia e peso do corpo':'Academia'}
+function equip(m){return m==='Mobilidade'?'Sem equipamento (colchonete opcional)':m==='Calistenia'?'Só peso do corpo (em casa)':m==='Híbrido'?'Pesos livres/academia e peso do corpo':'Pesos (em casa ou academia)'}
 function nextLetter(){
   var used=S.my.map(function(w){return w.name});
   for(var i=0;i<26;i++){var n='Treino '+String.fromCharCode(65+i);if(used.indexOf(n)<0) return n}
   return 'Treino '+(S.my.length+1);
 }
 function featured(){
-  var m=S.settings.mode,lv=autoLevel(),b=S.profile.biotype;
+  var m=S.settings.mode,lv=autoLevel(),pc=profileCtx(),b=pc.bio;
+  var cReps=(pc.bio==='endo'||pc.imc>=25)?'40':((pc.age>=50||pc.bio==='ecto')?'20':'30');
+  var cTitle=(pc.bio==='endo'||pc.imc>=25)?'Cardio queima acelerada':(pc.age>=50?'Cardio leve e mobilidade':'Cardio corpo todo');
   var cardioFull={
-    name:'Cardio corpo todo 30 min',
+    name:cTitle,
     level:lv.k,
     mode:m,
     groups:['Cardio','Corpo todo'],
     days:[],
     exercises:[
-      {id:uid(),name:'Polichinelo',group:'Corpo todo',mod:'Calistenia',sets:3,reps:'2 min'},
-      {id:uid(),name:'Corrida no lugar',group:'Cardio',mod:'Calistenia',sets:3,reps:'2 min'},
-      {id:uid(),name:'Mountain climber',group:'Corpo todo',mod:'Calistenia',sets:3,reps:'2 min'},
-      {id:uid(),name:'Burpee',group:'Corpo todo',mod:'Calistenia',sets:3,reps:'2 min'},
-      {id:uid(),name:'Corda',group:'Cardio',mod:'Calistenia',sets:3,reps:'2 min'}
+      {id:uid(),name:'Polichinelo',group:'Corpo todo',mod:'Calistenia',sets:3,reps:cReps},
+      {id:uid(),name:'Corrida no lugar',group:'Cardio',mod:'Calistenia',sets:3,reps:cReps},
+      {id:uid(),name:'Mountain climber',group:'Corpo todo',mod:'Calistenia',sets:3,reps:cReps},
+      {id:uid(),name:'Burpee',group:'Corpo todo',mod:'Calistenia',sets:3,reps:cReps},
+      {id:uid(),name:'Corda',group:'Cardio',mod:'Calistenia',sets:3,reps:cReps}
     ]
   };
   var defs=[
-    {t:b==='ecto'?'Ganho de massa':'Corpo definido',g:['Peito','Costas','Pernas','Abdômen']},
-    {t:'Braços e ombros',g:['Ombro','Bíceps','Tríceps']}
+    {t:pc.focusLabel,g:pc.gender==='fem'?['Pernas','Glúteos','Abdômen','Costas']:['Peito','Costas','Pernas','Abdômen']},
+    {t:pc.gender==='fem'?'Glúteos e posteriores':'Braços e ombros',g:pc.gender==='fem'?['Glúteos','Pernas','Panturrilha','Ombro']:['Ombro','Bíceps','Tríceps']}
   ];
   var list=[cardioFull].concat(defs.map(function(d){return genProg(d.g,lv,m,d.t)}));
   return list;
@@ -864,7 +982,8 @@ function viewTreino(){
   var now=new Date(),tw=todayWorkout(),ss=S.sessions[todayKey()],fin=!!(ss&&ss.finished),feat=featured(),day=totalFinished()+1,cards=[];
   if(tw) cards.push('<article class="hero"><span class="badge">Treino de hoje · '+DAYS_LONG[now.getDay()]+'</span><h2>'+esc(tw.name)+'</h2>'+hgrid(tw)+(fin?'<p class="done">Treino de hoje concluído</p><button class="btn" data-act="openmy" data-w="'+tw.id+'">Ver treino</button>':'<button class="btn primary big" data-act="playmy" data-w="'+tw.id+'">Iniciar treino de hoje</button><button class="link-btn" data-act="openmy" data-w="'+tw.id+'">Ver exercícios</button>')+'</article>');
   feat.forEach(function(p,i){cards.push('<article class="hero"><span class="badge">Personalizado para você</span><h2>'+esc(p.name)+'</h2>'+hgrid(p)+'<button class="btn primary big" data-act="playfeat" data-i="'+i+'">Iniciar o dia '+day+'</button><button class="link-btn" data-act="openfeat" data-i="'+i+'">Ver exercícios</button></article>')});
-  var h='<div class="stack"><div><p class="eyebrow">'+DAYS_LONG[now.getDay()]+'</p><h2>Treino</h2></div><div class="car" role="region" aria-label="Planos em destaque" tabindex="0">'+cards.join('')+'</div>';
+  var pcT=profileCtx();
+  var h='<div class="stack"><div><p class="eyebrow">'+DAYS_LONG[now.getDay()]+'</p><h2>Treino</h2>'+(pcT.tags.length?'<p class="muted small" style="margin-top:6px">Adaptado ao seu perfil: <strong style="color:var(--red)">'+esc(pcT.tags.join(' · '))+'</strong> · descanso sugerido '+pcT.rest+'s</p>':'')+'</div><div class="car" role="region" aria-label="Planos em destaque" tabindex="0">'+cards.join('')+'</div>';
 
   h+='<section class="panel stack" style="gap:10px"><div><h3>Divisões prontas</h3><p class="muted small" style="margin-top:4px">Toque para ver como cada divisão funciona antes de aplicar na sua semana.</p></div><div class="seg" style="margin-top:0"><button class="chip" data-act="splitinfo" data-sp="ABC" aria-pressed="'+(splitHelp==='ABC')+'">Divisão ABC</button><button class="chip" data-act="splitinfo" data-sp="UPPER_LOWER" aria-pressed="'+(splitHelp==='UPPER_LOWER')+'">Upper / Lower</button><button class="chip" data-act="splitinfo" data-sp="FULL" aria-pressed="'+(splitHelp==='FULL')+'">Full Body</button></div>';
   if(splitHelp&&SPLIT_INFO[splitHelp]){
@@ -910,7 +1029,8 @@ function viewDescobrir(){
 function viewSemana(){
   var now=new Date(),todayDow=now.getDay();
   var h='<div class="stack"><div><p class="eyebrow">Planejamento</p><h2>Minha Semana</h2></div>';
-  h+='<section class="panel stack" style="gap:10px"><div><h3>Treinos da semana</h3><p class="muted small" style="margin-top:4px">Escolha o treino de cada dia. Cada grupo muscular possui 3 exercícios com 3 séries (3x).</p></div>';
+  h+='<section class="panel stack" style="gap:10px"><div><p class="lab" style="margin:0">Nível da semana</p><p class="muted small" style="margin-top:4px">Molde o volume e as repetições dos seus treinos semanais mantendo movimentos simples.</p></div><div class="seg" style="margin-top:0">'+LEVELS.map(function(l){return '<button class="chip" data-act="weeklvl" data-k="'+l.k+'" aria-pressed="'+(weekLevel===l.k)+'">'+l.k+'</button>'}).join('')+'</div></section>';
+  h+='<section class="panel stack" style="gap:10px"><div><h3>Treinos da semana</h3><p class="muted small" style="margin-top:4px">Escolha o treino de cada dia. Cada grupo muscular possui 3 exercícios simples com 3 séries (3x).</p></div>';
   if(!S.my.length){
     h+='<p class="muted small" style="padding:8px 0">Você ainda não tem treinos na semana. Use o botão abaixo para montar por dia e músculo ou escolha uma divisão pronta na aba Treino.</p>';
   }else{
@@ -1057,7 +1177,7 @@ function viewPerfil(){
   h+=b?'<h3>'+b.nome+'</h3><p class="muted small" style="margin-top:6px">'+b.desc+'</p><ul class="tips small">'+b.tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'<p class="muted small">Escolha um biotipo para ver orientações gerais. Os planos em destaque na aba Treino se ajustam ao seu biotipo e ao seu estilo.</p>';
   h+='<p class="small" style="margin-top:12px">'+MODE_TXT[S.settings.mode]+'</p></section>';
   h+='<section class="panel stack" style="gap:12px"><div><h3>Treino guiado</h3><p class="muted small" style="margin-top:6px">Por padrão o treino passa direto de um exercício para o próximo. Ative o descanso se quiser uma pausa entre eles.</p></div><label class="check"><input type="checkbox" id="restOn"'+(S.settings.restOn?' checked':'')+'> Tela de descanso entre exercícios</label><div class="chip-row" role="group" aria-label="Tempo de descanso">'+[30,60,90].map(function(s){return '<button class="chip" data-act="rest" data-s="'+s+'" aria-pressed="'+(S.settings.rest===s)+'">'+s+'s</button>'}).join('')+'</div></section>';
-  h+='<section class="panel stack" style="gap:12px"><div><h3>Backup e redefinição</h3><p class="muted small" style="margin-top:6px">Seus dados ficam só neste navegador. Se você limpar os dados do site, eles somem. Copie o backup e guarde em um lugar seguro.</p></div><textarea id="bk" aria-label="Texto do backup" placeholder="O backup aparece aqui. Para restaurar, cole um backup neste campo e toque em Importar."></textarea><div class="btn-row"><button class="btn" style="flex:1" data-act="bkcopy">Copiar backup</button><button class="btn" style="flex:1" data-act="bkimport">Importar do texto</button></div><label class="btn" style="display:block;text-align:center;line-height:1.2">Importar arquivo<input type="file" id="bkfile" accept=".json,application/json" style="display:none"></label><button class="btn danger'+(armed.reset?' armed':'')+'" data-act="reset">'+(armed.reset?'Confirmar: apagar tudo':'Redefinir: apagar todos os dados')+'</button></section>';
+
   h+='<p class="small muted" style="text-align:center"><a class="demo" href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>';
   return h+'</div>';
 }
@@ -1233,7 +1353,7 @@ function viewPlay(){
   h+='<div class="pcenter"><p class="eyebrow">'+(isStretchEx?'Alongamento ':'Exercício ')+(st.x+1)+' de '+n+'</p><h1 class="pname">'+esc(e.name)+' '+qBtn()+'</h1><div class="series-hero">'+(isStretchEx?'Alongamento guiado':'3x séries')+'</div><p class="tag2">'+esc(e.group)+' · '+esc(e.mod)+'</p>';
   if(P.help) h+=helpBox(e);
   h+=tm?ring(leftSec(),false):'<div class="bigreps">x'+esc(e.reps)+'<small>repetições por série</small></div>';
-  if(!native&&!isStretchEx) h+='<button class="chip" data-act="palt" aria-pressed="'+(!!P.alt[st.x])+'">'+(P.alt[st.x]?'Tempo':'Repetições')+' ⇄</button>';
+  
   h+='<div class="chip-row center" role="group" aria-label="Avaliar exercício"><button class="chip" data-act="plike" aria-pressed="'+(lk===1)+'">Curtir</button><button class="chip" data-act="pdislike" aria-pressed="'+(lk===-1)+'">Não curtir</button></div></div>';
   var doneLabel=isStretchEx?(setsDone?'Concluído!':'Concluir'):(setsDone?'3 séries concluídas!':'Concluir 3 séries');
   h+='<div class="pctl"><button class="rnd" data-act="pprev" aria-label="Anterior">'+I_PREV+'</button>'+(tm?'<button class="mainbtn" data-act="ppause" aria-label="'+(P.paused?'Retomar':'Pausar')+'">'+(P.paused?I_PLAY:I_PAUSE)+'<span>'+(P.paused?'Retomar':'Pausar')+'</span></button>':'<button class="mainbtn'+(setsDone?' ok-done':'')+'" data-act="pdone" aria-label="Concluir">'+CHECK+'<span>'+doneLabel+'</span></button>')+'<button class="rnd" data-act="pnext" aria-label="Próximo">'+I_NEXT+'</button></div></div>';
@@ -1261,13 +1381,7 @@ function render(){
 }
 
 /* ---------- ações ---------- */
-function exportJson(){return JSON.stringify({app:'discipline-training',version:2,exportedAt:new Date().toISOString(),profile:S.profile,my:S.my,sessions:S.sessions,likes:S.likes,settings:S.settings},null,2)}
-function doImport(text){
-  var o;
-  try{o=JSON.parse(text)}catch(e){toast('Texto inválido. Cole o backup completo.');return}
-  if(!o||typeof o!=='object'||(!Array.isArray(o.my)&&!Array.isArray(o.workouts)&&!o.sessions)){toast('Esse texto não parece um backup deste app.');return}
-  S=normalize(o);applyTheme(S.settings.theme);save();tab='treino';sub=null;render();toast('Backup importado');
-}
+
 function uniqueDays(except,days){S.my.forEach(function(o){if(o.id!==except) o.days=o.days.filter(function(x){return days.indexOf(x)<0})})}
 function exById(p,id){return p.exercises.filter(function(x){return x.id===id})[0]||null}
 
@@ -1319,7 +1433,7 @@ document.addEventListener('click',function(ev){
       for(var k=1;k<=names.length;k++){var c=(i0+k+names.length)%names.length;if(used.indexOf(names[c])<0){pick=c;break}}
       if(pick<0){toast('Não há outra opção para este grupo.');break}
       var lv=lvOf(p.level);e.name=names[pick];e.mod=pl[pick][1];
-      if(e.group!=='Cardio'&&e.group!=='Alongamento') e.reps=isTimed(e.name)?lv.secs+'s':lv.reps;
+      if(e.group!=='Alongamento') e.reps=personalizeReps(e.group,e.name,lv);
       save();render();toast('Trocado por '+e.name);break;
     case 'mup': case 'mdown':
       p=curProg();i=p.exercises.map(function(x){return x.id}).indexOf(b.dataset.e);
@@ -1334,7 +1448,7 @@ document.addEventListener('click',function(ev){
       for(i=0;i<pl2.length;i++) if(used2.indexOf(pl2[i][0])<0){nm=pl2[i][0];md=pl2[i][1];break}
       var lv2=lvOf(p.level);
       var isStAdd=ag==='Alongamento';
-      p.exercises.push({id:uid(),name:nm||'',group:ag,mod:isStAdd?'Mobilidade':md,sets:isStAdd?1:3,reps:ag==='Cardio'?'10 min':(isStAdd?'35s':(nm&&isTimed(nm)?lv2.secs+'s':lv2.reps))});
+      p.exercises.push({id:uid(),name:nm||'',group:ag,mod:isStAdd?'Mobilidade':md,sets:isStAdd?1:3,reps:isStAdd?'35s':personalizeReps(ag,nm||'',lv2)});
       if(p.groups&&p.groups.indexOf(ag)<0) p.groups.push(ag);
       save();render();break;
     case 'day':
@@ -1344,6 +1458,18 @@ document.addEventListener('click',function(ev){
     case 'delmy':
       if(!arm('delmy')) break;
       S.my=S.my.filter(function(x){return x.id!==sub.id});sub=null;save();render();toast('Treino excluído');break;
+    case 'weeklvl':
+      weekLevel=b.dataset.k;
+      var lvW=lvOf(weekLevel);
+      S.settings.rest=profileCtx().rest;
+      S.my.forEach(function(w){
+        w.level=lvW.k;
+        w.exercises.forEach(function(ex){
+          ex.sets=ex.group==='Alongamento'?1:3;
+          ex.reps=personalizeReps(ex.group,ex.name,lvW);
+        });
+      });
+      save();render();toast('Semana moldada para '+lvW.k);break;
     case 'build':
       bld={type:'weekly',byDay:{1:[],2:[],3:[],4:[],5:[],6:[],0:[]},groups:[],level:autoLevel().k,mode:S.settings.mode,days:[],name:''};
       sub={t:'build'};render();window.scrollTo(0,0);break;
@@ -1384,7 +1510,7 @@ document.addEventListener('click',function(ev){
       break;
     case 'calprev': calM--;if(calM<0){calM=11;calY--}render();break;
     case 'calnext': calM++;if(calM>11){calM=0;calY++}render();break;
-    case 'gender': S.profile.gender=S.profile.gender===b.dataset.g?'':b.dataset.g;save();render();break;
+    case 'gender': S.profile.gender=S.profile.gender===b.dataset.g?'':b.dataset.g;var gm=syncModeWithProfile(true);save();render();if(gm) toast('Estilo de treino ajustado para '+S.settings.mode);break;
     case 'theme': if(THEMES[b.dataset.th]){S.settings.theme=b.dataset.th;applyTheme(S.settings.theme);save();render()}break;
     case 'install':
       if(installEvt){
@@ -1397,18 +1523,8 @@ document.addEventListener('click',function(ev){
         toast('Abra os três pontinhos (⋮) no canto do navegador e toque em "Instalar aplicativo" ou "Adicionar à tela inicial".');
       }
       break;
-    case 'bio': S.profile.biotype=S.profile.biotype===b.dataset.k?'':b.dataset.k;save();render();break;
-    case 'bkcopy':
-      var ta=$('#bk');ta.value=exportJson();ta.focus();ta.select();
-      var ok=false;
-      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){toast('Backup copiado')},function(){toast('Selecionei o texto. Copie manualmente.')});ok=true}}catch(x){}
-      if(!ok) toast('Selecionei o texto. Copie manualmente.');
-      break;
-    case 'bkimport': doImport($('#bk').value);break;
-    case 'reset':
-      if(!arm('reset')) break;
-      try{localStorage.removeItem(KEY)}catch(x){}
-      S=defaults();applyTheme(S.settings.theme);sub=null;render();toast('Dados apagados');break;
+    case 'bio': S.profile.biotype=S.profile.biotype===b.dataset.k?'':b.dataset.k;if(S.profile.biotype){S.settings.rest=profileCtx().rest;syncModeWithProfile(true)}save();render();toast(S.profile.biotype?'Estilo: '+S.settings.mode+' · '+BIO[S.profile.biotype].nome+' (descanso '+S.settings.rest+'s)':'Biotipo removido');break;
+
     /* player */
     case 'pexit':
       if(!arm('pexit')) break;
@@ -1473,7 +1589,7 @@ document.addEventListener('click',function(ev){
 
 document.addEventListener('input',function(ev){
   var t=ev.target,p,e;
-  if(t.dataset.p){S.profile[t.dataset.p]=t.value;save();var im=$('#imc');if(im) im.innerHTML=imcInfo();return}
+  if(t.dataset.p){S.profile[t.dataset.p]=t.value;var changedMode=syncModeWithProfile(false);save();var im=$('#imc');if(im) im.innerHTML=imcInfo();if(changedMode) render();return}
   if(t.dataset.f==='bname'&&bld){bld.name=t.value;return}
   if(t.dataset.f==='mname'){p=curProg();if(p){p.name=t.value;save()}return}
   if(t.dataset.f==='xname'||t.dataset.f==='xreps'){
@@ -1485,9 +1601,7 @@ document.addEventListener('input',function(ev){
 });
 document.addEventListener('change',function(ev){
   var t=ev.target;
-  if(t.id==='bkfile'&&t.files&&t.files[0]){
-    var fr=new FileReader();fr.onload=function(){$('#bk').value=String(fr.result||'');doImport(String(fr.result||''))};fr.readAsText(t.files[0]);return;
-  }
+
   if(t.id==='restOn'||t.id==='restOn2'){S.settings.restOn=t.checked;save();if(P&&sub&&sub.t==='play') rebuild();render();return}
   if(t.dataset.f==='addg'){if(sub) sub.addg=t.value;return}
   if(t.dataset.f==='dayw'){
